@@ -1,7 +1,7 @@
 #ifndef AVLTREE_H
 #define AVLTREE_H
 
-// بشرح Git للتيم
+// Explaining for my team
 #include "LinkedList.h"
 
 template<typename T>
