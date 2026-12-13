@@ -1,7 +1,7 @@
 #ifndef AVLTREE_H
 #define AVLTREE_H
 
-// Explaining for my team
+// Explaining for my team 2
 #include "LinkedList.h"
 
 template<typename T>
