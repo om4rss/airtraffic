@@ -1,0 +1,21 @@
+name: Check C++ Compile
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all headers
+        run: |
+          for f in *.h; do
+            echo "Checking $f..."
+            g++ -std=c++11 -x c++ -fsyntax-only "$f"
+          done
+          if [ -s main.cpp ]; then
+            echo "Compiling main.cpp..."
+            g++ -std=c++11 main.cpp -o stratos.out
+          fi
