@@ -107,11 +107,10 @@ private:
         flights.inorder(collected);
 
         Flight* arr = new Flight[flightCount];
-        int i = 0;
-        for (Node<Flight>* cur = collected.getHead(); cur != nullptr && i < flightCount; cur = cur->next) {
-            arr[i++] = cur->data;
+        for (int i = 0; i < collected.getSize() && i < flightCount; i++) {
+            arr[i] = collected.get(i);
         }
-        n = i;
+        n = (collected.getSize() < flightCount) ? collected.getSize() : flightCount;
         return arr;
     }
 
@@ -137,9 +136,9 @@ private:
         detectCollisions();
 
         int climbs = 0;
-        for (Node<CollisionAlert>* cur = alerts.getHead(); cur != nullptr; cur = cur->next) {
-            Flight* a = findFlight(cur->data.flightA);
-            Flight* b = findFlight(cur->data.flightB);
+        for (int i = 0; i < alerts.getSize(); i++) {
+            Flight* a = findFlight(alerts.get(i).flightA);
+            Flight* b = findFlight(alerts.get(i).flightB);
             if (a == nullptr || b == nullptr) continue;
 
             // An earlier climb in this pass may already have separated them.
@@ -239,7 +238,7 @@ public:
                 std::string fix = "Raise " + lower.flightId + " to " +
                                   toString(lower.altitude + RESOLVE_ALT_BUMP) + " ft";
 
-                alerts.append(CollisionAlert(
+                alerts.addLast(CollisionAlert(
                     arr[i].flightId, arr[j].flightId,
                     airspace_detail::absDiff(arr[i].altitude, arr[j].altitude),
                     fix));
@@ -305,7 +304,7 @@ public:
             }
         }
 
-        for (int i = 0; i < n; ++i) out.append(arr[i]);
+        for (int i = 0; i < n; ++i) out.addLast(arr[i]);
         delete[] arr;
     }
 
@@ -315,8 +314,8 @@ public:
 
     // True when the flight appears in any active collision alert.
     bool isFlightInAlert(const std::string& flightId) {
-        for (Node<CollisionAlert>* cur = alerts.getHead(); cur != nullptr; cur = cur->next) {
-            if (cur->data.flightA == flightId || cur->data.flightB == flightId) return true;
+        for (int i = 0; i < alerts.getSize(); i++) {
+            if (alerts.get(i).flightA == flightId || alerts.get(i).flightB == flightId) return true;
         }
         return false;
     }
